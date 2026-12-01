@@ -13,3 +13,23 @@ terraform.tfstate.backup
 
 # Node.js
 node_modules
+
+# Git worktrees
+.worktrees/_minted*
+
+# Thesis assets and local planning docs
+/thesis/
+/docs/superpowers/
+/OWASP-K8s-Top10-Dual-Axis.ods
+/OWASP Top 10 K8s Evalutaion 14 Nov.ods
+
+# Generated Helm dependency locks and archives
+Chart.lock
+/helm/madgoat/charts/
+/helm/madgoat-infra/charts/
+
+# Local cluster vulnerability scripts
+/scripts/exploits/
+
+# Local thesis spreadsheet generator
+/scripts/gen-ods.py
