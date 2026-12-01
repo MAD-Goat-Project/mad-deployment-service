@@ -27,3 +27,6 @@ node_modules
 Chart.lock
 /helm/madgoat/charts/
 /helm/madgoat-infra/charts/
+
+# Local cluster vulnerability scripts
+/scripts/exploits/

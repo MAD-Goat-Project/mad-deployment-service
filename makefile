@@ -99,10 +99,6 @@ reset-safe:
 	sleep 5
 	make deploy-safe
 
-.PHONY: verify-exploit-%
-verify-exploit-%:
-	@bash scripts/exploits/$*.sh
-
 .PHONY: gen-thesis-tables
 gen-thesis-tables:
 	bash thesis/kubernetes-vulns/scripts/gen-tables.sh
