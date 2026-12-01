@@ -30,3 +30,6 @@ Chart.lock
 
 # Local cluster vulnerability scripts
 /scripts/exploits/
+
+# Local thesis spreadsheet generator
+/scripts/gen-ods.py
