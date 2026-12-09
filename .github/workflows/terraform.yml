@@ -1,0 +1,36 @@
+name: Terraform
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "compose/object-storage-deployment/**"
+      - ".github/workflows/terraform.yml"
+  pull_request:
+    paths:
+      - "compose/object-storage-deployment/**"
+      - ".github/workflows/terraform.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        root: [compose/object-storage-deployment/lessons-bucket]
+    defaults:
+      run:
+        working-directory: ${{ matrix.root }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+
+      # Fails if the lock file is missing or would need changes (no silent re-pinning).
+      - name: Init (locked providers)
+        run: terraform init -input=false -lockfile=readonly
+
+      - name: Validate
+        run: terraform validate
